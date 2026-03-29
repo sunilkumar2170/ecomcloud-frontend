@@ -6,11 +6,13 @@ interface User {
   email: string;
   role: string;
   name: string;
+  tenant_id?: string | null;
 }
 
 interface AuthContextType {
   user: User | null;
   token: string | null;
+  tenantId: string | null;
   login: (token: string, user: User) => void;
   logout: () => void;
   isAuthenticated: boolean;
@@ -47,9 +49,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const isAdmin = user?.role === 'admin';
+  const tenantId = user?.tenant_id ?? null;
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, isAuthenticated: !!token, isAdmin }}>
+    <AuthContext.Provider value={{ user, token, tenantId, login, logout, isAuthenticated: !!token, isAdmin }}>
       {children}
     </AuthContext.Provider>
   );
